@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O Mistério do Laboratório Perdido</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="jogo">
+
+    <!-- TELA 1: inicial -->
+    <section id="tela-inicial" class="tela ativa">
+      <p class="subtitulo">Um jogo sobre pH e logaritmos</p>
+      <h1>O Mistério do <span>Laboratório</span> Perdido</h1>
+      <div id="escala-ph"></div>
+      <p class="descricao">
+        Um laboratório foi abandonado e os ecossistemas estão em desequilíbrio.
+        Só a ciência pode restaurá-los!
+      </p>
+      <button id="btn-iniciar">▶ INICIAR</button>
+    </section>
+
+    <!-- TELA 2: introdução da história -->
+    <section id="tela-introducao" class="tela">
+      <h2>A Missão</h2>
+      <p id="texto-historia"></p>
+      <button id="btn-continuar">CONTINUAR ▶</button>
+    </section>
+
+    <!-- TELA 3: laboratório (vista lateral) -->
+    <section id="tela-laboratorio" class="tela">
+      <div id="hud">
+        <span>EQUIP: <b id="contador">0</b>/3 &nbsp;&nbsp; <b id="hud-vidas"></b> &nbsp;&nbsp; PTS: <b id="hud-pontos">0</b></span>
+        <span id="nome-cenario"></span>
+        <span id="dica">← → andar | ESPAÇO pular</span>
+      </div>
+      <!-- Plataformas, objetos e personagem são criados pelo JavaScript -->
+      <div id="cenario"></div>
+
+      <!-- Painel de desafio (abre ao apertar E perto de um equipamento) -->
+      <div id="painel" class="oculto">
+        <h3 id="painel-titulo"></h3>
+        <p id="painel-enunciado"></p>
+        <div id="painel-opcoes"></div>
+        <p id="painel-feedback"></p>
+        <button id="painel-fechar">FECHAR (ESC)</button>
+      </div>
+    </section>
+    
+    <!-- TELA 4: final -->
+    <section id="tela-final" class="tela">
+      <h2>Equilíbrio restaurado!</h2>
+      <div id="escala-final"></div>
+      <p class="descricao">
+        Você recuperou todos os equipamentos, dominou a escala de pH e devolveu
+        a vida aos rios e aos solos. O laboratório volta a funcionar.
+      </p>
+      <p id="resumo-final" class="descricao"></p>
+      <button id="btn-reiniciar">JOGAR DE NOVO ↺</button>
+    </section>
+    
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
+
