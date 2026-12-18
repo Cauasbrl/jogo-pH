@@ -1,0 +1,260 @@
+/* ===== BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #10161c;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: 'Press Start 2P', monospace;
+  color: #dfe6e9;
+}
+
+#jogo {
+  width: 960px;
+  max-width: 100%;
+  height: min(600px, calc(100vh - 32px));
+  overflow: hidden;
+  border: 6px solid #b5532a;
+  box-shadow: 0 0 0 6px #10161c, 0 0 0 10px #8a9aa5;
+  background-color: #1a242c;
+  background-image:
+    linear-gradient(#2a3640 1px, transparent 1px),
+    linear-gradient(90deg, #2a3640 1px, transparent 1px);
+}
+
+/* ===== TELAS (inicial, introdução, final) ===== */
+/* Toda tela fica escondida; só a que tem a classe "ativa" aparece */
+.tela {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+.tela.ativa { display: flex; }
+
+.subtitulo { font-size: 10px; color: #ff8a1f; }
+h1 { font-size: 26px; line-height: 1.5; text-shadow: 4px 4px 0 #b5532a; }
+h1 span { color: #3de0ff; }
+h2 { font-size: 20px; color: #3de0ff; }
+
+.descricao, #texto-historia {
+  font-size: 11px;
+  line-height: 2;
+  max-width: 640px;
+  color: #dfe6e9;
+}
+
+/* Faixa de cores da escala de pH (criada pelo JavaScript) */
+#escala-ph, #escala-final { display: flex; flex-wrap: wrap; justify-content: center; }
+.cubo-ph {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #000;
+  border: 2px solid #0d0b1e;
+}
+
+/* Botão com efeito de "apertar" */
+button {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 16px 28px;
+  background: #b5532a;
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 0 #6e2f14;
+  cursor: pointer;
+}
+button:hover { background: #d9652f; }
+button:active { transform: translateY(6px); box-shadow: none; }
+
+/* ===== LABORATÓRIO (VISTA LATERAL) ===== */
+#tela-laboratorio {
+  position: relative;   /* para o painel cobrir só o laboratório */
+  padding: 0;
+  gap: 0;
+  justify-content: flex-start;
+}
+
+/* Barra superior */
+#hud {
+  width: 100%;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 10px;
+  background: #10161c;
+  color: #3de0ff;
+}
+
+/* Parede do laboratório ao fundo */
+#cenario {
+  position: relative;          /* os filhos se posicionam dentro dele */
+  width: 100%;
+  height: calc(100% - 40px);   /* altura da tela menos a barra superior (HUD) */
+  flex: none;
+  overflow: hidden;
+  background-color: #2a3640;
+  background-image: linear-gradient(90deg, #333f4a 2px, transparent 2px);
+  background-size: 64px 100%;
+}
+
+/* Chão e prateleiras (as posições vêm do JavaScript) */
+.chao, .plataforma {
+  position: absolute;
+  background: #636e72;
+  border-top: 6px solid #b2bec3;
+}
+.plataforma { border-bottom: 4px solid #2d3436; }
+.chao { background: #2d3436; }
+
+/* Personagem: retângulo provisório */
+#personagem {
+  position: absolute;
+  background: #8a9aa5;
+  border: 3px solid #10161c;
+  z-index: 2;
+}
+
+/* Equipamentos */
+.objeto {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: #6e2f14;
+  border: 3px solid #b5532a;
+}
+.objeto.perto { border-color: #3de0ff; box-shadow: 0 0 14px #3de0ff; }
+.objeto.feito { background: #0e6e82; border-color: #3de0ff; }
+
+/* ===== PAINEL DE DESAFIO ===== */
+#painel {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: rgba(16, 22, 28, 0.95);
+  text-align: center;
+}
+#painel.oculto { display: none; }
+
+#painel h3 { font-size: 14px; color: #3de0ff; }
+#painel-enunciado { font-size: 11px; line-height: 2; max-width: 560px; color: #dfe6e9; }
+
+#painel-opcoes { display: grid; gap: 10px; width: min(420px, 100%); }
+#painel-opcoes button { font-size: 11px; padding: 12px; box-shadow: 0 4px 0 #6e2f14; }
+#painel-opcoes button:disabled { cursor: default; }
+#painel-opcoes button.certa  { background: #0e6e82; }
+#painel-opcoes button.errada { background: #6e2f14; opacity: 0.6; }
+
+#painel-feedback {
+  min-height: 5em;
+  max-width: 560px;
+  font-size: 10px;
+  line-height: 2;
+  color: #ff8a1f;
+}
+#painel-feedback.ok { color: #3de0ff; }
+
+/* ===== PORTA ===== */
+.porta {
+  position: absolute;
+  width: 56px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  background: #6e2f14;
+  border: 3px solid #b5532a;
+  z-index: 1;
+}
+.porta.trancada { opacity: 0.45; filter: grayscale(1); }
+.porta.perto { border-color: #3de0ff; box-shadow: 0 0 14px #3de0ff; }
+
+/* ===== TEMAS DOS CENÁRIOS (o "lab" usa as cores padrão) ===== */
+#cenario.tema-estufa {
+  background-color: #1f3a2c;
+  background-image: linear-gradient(90deg, #27483a 2px, transparent 2px);
+}
+#cenario.tema-estufa .plataforma { border-top-color: #4caf50; }
+
+#cenario.tema-reservatorio {
+  background-color: #16303d;
+  background-image: linear-gradient(90deg, #1d3d4d 2px, transparent 2px);
+}
+#cenario.tema-reservatorio .plataforma { border-top-color: #29b6f6; }
+
+#cenario.tema-nucleo {
+  background-color: #2a1f2e;
+  background-image: linear-gradient(90deg, #36283b 2px, transparent 2px);
+}
+#cenario.tema-nucleo .plataforma { border-top-color: #b5532a; }
+
+/* ===== SPRITES (pixel art do Piskel) ===== */
+/* Este bloco fica por último de propósito: assim ele vence as regras provisórias acima */
+.com-sprite { background-repeat: no-repeat; image-rendering: pixelated; }
+
+/* Fundo do cenário */
+#cenario.com-sprite { background-size: cover; background-position: center bottom; }
+
+/* Chão e plataformas: o tile se repete na horizontal (escala 2x) */
+.chao.com-sprite, .plataforma.com-sprite {
+  background-color: transparent;
+  background-repeat: repeat-x;
+  border: none;
+}
+.chao.com-sprite { background-size: 32px 40px; }
+.plataforma.com-sprite { background-size: 32px 16px; }
+
+/* Personagem: 4 quadros de 16x20, ampliados 3x (192 x 60) */
+#personagem.com-sprite {
+  background-color: transparent;
+  border: none;
+  background-size: 192px 60px;
+}
+
+/* Equipamentos: escuros até serem recuperados, brilham em ciano depois */
+.objeto.com-sprite {
+  background-color: transparent;
+  border: none;
+  background-size: 100% 100%;
+  filter: grayscale(1) brightness(0.55);
+}
+.objeto.com-sprite.perto {
+  box-shadow: none;
+  filter: grayscale(0.5) brightness(0.85) drop-shadow(0 0 6px #3de0ff);
+}
+.objeto.com-sprite.feito {
+  background-color: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 0 8px #3de0ff);
+}
+
+/* Porta */
+.porta.com-sprite { background-color: transparent; border: none; background-size: 100% 100%; }
+.porta.com-sprite.perto { box-shadow: none; filter: drop-shadow(0 0 8px #3de0ff); }
+/* Vidas no HUD */
+#hud-vidas { color: #ff8a1f; }
